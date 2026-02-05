@@ -1,0 +1,373 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f2f4fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden; /* Prevents horizontal scrolling */
+    box-sizing: border-box;
+}
+
+/* Loader Styles with Up-Down Animation */
+.loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+    box-sizing: border-box;
+}
+
+.loader.hide {
+    opacity: 0;
+    pointer-events: none; /* Prevents interaction when hidden */
+}
+
+.loader .loader-image {
+  width: 100px;
+  height: auto;
+  animation: pushUp 1.5s ease-in-out infinite; /* Smooth up-down motion */
+  box-sizing: border-box;
+}
+
+/* Keyframe for push-up animation */
+@keyframes pushUp {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px); /* Moves up 20px at the peak */
+    }
+}
+
+/* Dashboard Container */
+.dashboard-container {
+    display: none; /* Hidden initially */
+    text-align: center;
+    width: 100%;
+    max-width: 1000px; /* Increased from 400px for wider marquee */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.dashboard-container.show {
+    display: block;
+}
+
+/* Header with Avatar and Name */
+.header {
+    margin-bottom: 30px;
+}
+
+.avatar-icon {
+    font-size: 3rem;
+    color: rgb(3, 3, 106);
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    color: rgb(3, 3, 106);
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Balance Box */
+.balance-box {
+    background-color: white;
+    padding: 15px 50px; /* Increased horizontal padding for more side space */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+    position: relative;
+    width: fit-content; /* Fits tightly around content */
+    max-width: 350px; /* Increased width for broader appearance */
+    margin-left: auto;
+    margin-right: auto; /* Centers it */
+    box-sizing: border-box;
+}
+
+/* Account Balance label */
+.balance-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #666;
+    margin: 0 0 6px 0;
+}
+
+
+.balance-content {
+    display: block; /* Always visible, but text changes */
+}
+
+.usd-balance {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: rgb(3, 3, 106);
+    margin: 0 0 10px 0;
+}
+
+.btc-balance {
+    font-size: 1.2rem;
+    color: #666;
+    margin: 0;
+}
+
+/* Eye Button */
+.eye-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #007bff;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.eye-btn:hover {
+    color: #0056b3;
+}
+
+/* Withdraw Button */
+.withdraw-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 50px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.5s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 250px; /* Reduced from 350px for narrower button */
+    margin-top: 10px; /* Added margin-top for more space */
+    margin-bottom: 50px; /* Increased margin-bottom to push header down more */
+    box-sizing: border-box;
+}
+
+.withdraw-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Withdrawal Records Header */
+.withdrawal-header {
+    font-size: 1.4rem;
+    color: rgb(3, 3, 106);
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Marquee Styles */
+.withdrawal-marquee {
+    background-color: #f2f4fa; /* Matches page background */
+    padding: 10px 20px; /* Increased side padding for more space on both sides */
+    border-radius: 10px;
+    /* Removed box-shadow */
+    font-size: 0.9rem;
+    white-space: nowrap; /* Prevents wrapping */
+    overflow: hidden;
+    width: 100%; /* Full width within container for near-edge extension */
+    box-sizing: border-box;
+}
+
+.withdrawal-item {
+    display: inline-block;
+    margin-right: 30px; /* Space between items */
+    text-align: center;
+    vertical-align: top;
+}
+
+.withdrawal-item p {
+    margin: 0;
+    padding: 2px 0;
+}
+
+.withdrawal-item p:first-child {
+    font-weight: 600; /* Name in bold */
+    color: rgb(3, 3, 106);
+}
+
+.withdrawal-item p:last-child {
+    color: #666;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .avatar-icon {
+        font-size: 2.5rem;
+    }
+    .header h1 {
+        font-size: 1.5rem;
+    }
+    .balance-box {
+        padding: 20px 40px; /* Increased vertical padding for more height */
+        max-width: 350px; /* Increased width for more space */
+    }
+    .usd-balance {
+        font-size: 1.3rem;
+    }
+    .btc-balance {
+        font-size: 1rem;
+    }
+    .eye-btn {
+        top: auto; /* Remove top positioning */
+        bottom: 10px; /* Position below the text */
+        right: 10px;
+        font-size: 1.3rem;
+    }
+    .withdraw-btn {
+        padding: 10px 40px;
+        font-size: 1rem;
+        max-width: 200px; /* Reduced further for mobile */
+        border-radius: 15px; /* Reduced radius */
+        margin-bottom: 40px; /* Adjusted for mobile spacing */
+    }
+    .withdrawal-header {
+        font-size: 1.2rem;
+    }
+    .withdrawal-marquee {
+        font-size: 1rem; /* Increased font size for bigger text */
+        padding: 15px 30px; /* Increased padding for bigger marquee */
+    }
+    .withdrawal-item {
+        margin-right: 20px;
+    }
+    .loader .loader-image {
+        width: 80px;
+    }
+    /* Mobile popup adjustments */
+    .popup-container {
+        width: 80%; /* Reduced from 85% for smaller box and side spacing */
+        max-width: 360px; /* Reduced from 380px for smaller size */
+        padding: 35px 25px; /* Increased vertical padding for more height */
+        margin: 0 25px; /* Increased from 15px to 25px for more side margins */
+    }
+}
+
+@media (max-width: 480px) {
+    .avatar-icon {
+        font-size: 2rem;
+    }
+    .header h1 {
+        font-size: 1.3rem;
+    }
+    .balance-box {
+        padding: 18px 30px; /* Increased vertical padding for more height */
+        max-width: 300px; /* Increased width for more space */
+    }
+    .usd-balance {
+        font-size: 1.2rem;
+    }
+    .btc-balance {
+        font-size: 0.9rem;
+    }
+    .eye-btn {
+        top: auto; /* Remove top positioning */
+        bottom: 8px; /* Position below the text */
+        right: 8px;
+        font-size: 1.2rem;
+    }
+    .withdraw-btn {
+        padding: 8px 30px;
+        font-size: 0.9rem;
+        max-width: 180px; /* Further reduced for very small screens */
+        border-radius: 15px; /* Reduced radius */
+        margin-bottom: 35px; /* Adjusted for mobile spacing */
+    }
+    .withdraw-btn:hover {
+        background-color: #0056b3;
+    }
+    .withdrawal-header {
+        font-size: 1.1rem;
+    }
+    .withdrawal-marquee {
+        font-size: 0.9rem; /* Increased font size for bigger text */
+        padding: 12px 25px; /* Increased padding for bigger marquee */
+    }
+    .withdrawal-item {
+        margin-right: 15px;
+    }
+    .loader .loader-image {
+        width: 70px;
+    }
+    /* Mobile popup adjustments */
+    .popup-container {
+        width: 75%; /* Further reduced from 80% for even smaller box and more side spacing on very small screens */
+        max-width: 320px; /* Further reduced from 350px */
+        padding: 30px 20px; /* Increased vertical padding for more height, slightly reduced horizontal for tighter fit */
+        margin: 0 20px; /* Increased from 15px to 20px for more side margins */
+    }
+}
+
+/* Overlay background */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+/* Popup box */
+.popup-container {
+    background: #ffffff;
+    width: 80%; /* Reduced from 85% for more side spacing */
+    max-width: 380px; /* Reduced from 400px for smaller size and better edge avoidance */
+    padding: 35px 25px; /* Increased vertical padding for more height to fit content better */
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    animation: fadeIn 0.25s ease;
+    margin: 0 30px; /* Increased from 15px to 30px for more side margins/spacing */
+}
+
+.popup-container p {
+    text-align: center; /* Ensures all paragraphs are centered */
+}
+
+.popup-container strong {
+    font-weight: bold; /* Bolds the $3,500.00 when wrapped in <strong> in HTML */
+}
+
+.pending-icon {
+    font-size: 60px; /* Increased from 48px for a bigger icon */
+    margin-bottom: 15px;
+    color: #f59e0b;
+}
+
+.ok-btn {
+    margin-top: 20px;
+    padding: 10px 25px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.ok-btn:hover {
+    opacity: 0.9;
+}
+
+.popup-overlay.fade-out {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+@keyframes fadeIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

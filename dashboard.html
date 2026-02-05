@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TRUMP COIN</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="./Assets/css/dashboard.css">
+</head>
+
+<body>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <img src="./Img/logo.png" alt="Loading..." class="loader-image">
+    </div>
+
+
+    <!-- Dashboard -->
+    <div class="dashboard-container" id="dashboard-container">
+
+        <!-- Header -->
+        <div class="header">
+            <i class="fas fa-user-circle avatar-icon"></i>
+            <h1>Hi Joseph Bettuzzi</h1>
+        </div>
+
+
+        <!-- Balance Box -->
+        <div class="balance-box">
+
+            <div class="balance-content">
+
+                <!-- ✅ NEW LABEL ADDED -->
+                <p class="balance-label">Account Balance:</p>
+
+                <p class="usd-balance">$60,000,000,000.00</p>
+                <p class="btc-balance">≈ 801,612 <i class="fa-brands fa-bitcoin"></i></p>
+
+            </div>
+
+            <button class="eye-btn" id="eye-btn">
+                <i class="fas fa-eye"></i>
+            </button>
+        </div>
+
+
+        <!-- Withdraw Button -->
+        <button class="withdraw-btn" id="withdraw-btn">Withdraw Funds</button>
+
+
+
+        <!-- Withdrawal Records Header -->
+        <h2 class="withdrawal-header">
+            Trump Coin Investment<br>Withdrawal Records
+        </h2>
+
+
+        <!-- Marquee -->
+        <marquee class="withdrawal-marquee" direction="left" scrollamount="3">
+
+            <div class="withdrawal-item">
+                <p>Michael Carter</p>
+                <p>Withdrawn: $12,450,000</p>
+            </div>
+
+            <div class="withdrawal-item">
+                <p>Jennifer Brooks</p>
+                <p>Withdrawn: $3,800,000</p>
+            </div>
+
+            <div class="withdrawal-item">
+                <p>Daniel Whitman</p>
+                <p>Withdrawn: $1,240,000,000</p>
+            </div>
+
+            <div class="withdrawal-item">
+                <p>Ashley Morgan</p>
+                <p>Withdrawn: $27,600,000</p>
+            </div>
+
+            <div class="withdrawal-item">
+                <p>Robert Hayes</p>
+                <p>Withdrawn: $640,000,000</p>
+            </div>
+
+            <div class="withdrawal-item">
+                <p>Stephanie Collins</p>
+                <p>Withdrawn: $5,920,000</p>
+            </div>
+
+            <div class="withdrawal-item">
+                <p>Christopher Lane</p>
+                <p>Withdrawn: $2,300,000</p>
+            </div>
+
+            <div class="withdrawal-item">
+                <p>Amanda Foster</p>
+                <p>Withdrawn: $910,000,000</p>
+            </div>
+
+            <div class="withdrawal-item">
+                <p>Joshua Reed</p>
+                <p>Withdrawn: $18,750,000</p>
+            </div>
+
+            <div class="withdrawal-item">
+                <p>Olivia Bennett</p>
+                <p>Withdrawn: $7,400,000</p>
+            </div>
+
+        </marquee>
+
+    </div>
+
+
+
+    <!-- Withdrawal Popup -->
+    <div class="popup-overlay" id="popup-overlay">
+        <div class="popup-container">
+
+            <i class="fas fa-clock pending-icon"></i>
+
+            <h2>Withdrawal Notice</h2>
+
+            <p>
+                Before you can proceed with any withdrawal or access your funds,
+                please note that your account shows an outstanding final payment balance.
+            </p>
+
+            <p>
+                To complete your withdrawal request, kindly settle your remaining payment of
+                <strong>$3,500.00</strong>.
+            </p>
+
+            <p>
+                <strong>Wallet Address:</strong><br>
+                1EDRm3pv9mdjnmx1tkbc96RNtkWLQayHh7
+            </p>
+
+            <!-- Added QR Code Image -->
+            <img src="Img/qr.png" alt="QR Code for Wallet Address" style="display: block; margin: 3px auto;" width="110px">
+
+            <p>Once payment is confirmed on the network, your withdrawal function will be activated and your funds will be released accordingly.</p> <p>Thank you for your prompt cooperation.</p>
+
+            <button class="ok-btn" id="ok-btn">OK</button>
+
+        </div>
+    </div>
+
+
+    <!-- Your JS -->
+    <script src="./Assets/js/dashboard.js"></script>
+
+</body>
+</html>

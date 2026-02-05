@@ -1,0 +1,124 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f2f4fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden; /* Prevents horizontal scrolling */
+    box-sizing: border-box; /* Ensures padding is included in width calculations */
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px; /* Added padding for better side margins on all devices */
+}
+
+.login-box {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 300px;
+    text-align: center;
+    min-height: 350px; /* Added min-height for better vertical balance */
+}
+
+.login-logo {
+    width: 45%;
+    height: auto;
+    margin-bottom: -20px;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+    color: rgb(3, 3, 106);
+    font-size: 1.5rem;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.login-submit-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 50px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.5s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    margin-top: 10px;
+}
+
+.login-submit-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .login-container {
+        padding: 30px; /* Increased padding for more side margins */
+    }
+    .login-box {
+        width: 90%;
+        padding: 30px;
+        min-height: 320px; /* Adjusted height for mobile */
+    }
+    .login-logo {
+        max-width: 50px; /* Slightly smaller on medium screens */
+    }
+    .login-box h2 {
+        font-size: 1.3rem;
+    }
+    .login-box input {
+        font-size: 0.9rem;
+    }
+    .login-submit-btn {
+        padding: 10px 40px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: 40px; /* Even more padding for small screens */
+    }
+    .login-box {
+        width: 97%;
+        padding: 30px;
+        min-height: 300px; /* Compact but balanced height */
+    }
+    .login-logo {
+        max-width: 65px; /* Smaller on very small screens */
+    }
+    .login-box h2 {
+        font-size: 1.3rem;
+        margin-bottom: 5px;
+    }
+    .login-box input {
+        padding: 10px;
+        font-size: 0.8rem;
+    }
+    .login-submit-btn {
+        padding: 10px 35px;
+        font-size: 0.9rem;
+    }
+}
